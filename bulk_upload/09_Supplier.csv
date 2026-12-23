@@ -1,0 +1,11 @@
+﻿supplier_name,supplier_type,supplier_group,country,default_currency,gst_category,gstin,payment_terms
+Kovai Steel Traders,Company,Raw Material,India,INR,Registered Regular,33KSTFK0000F1ZL,Net 30
+Nilgiri Steel Corporation,Company,Raw Material,India,INR,Registered Regular,33NSCFN0000G1ZU,Net 30
+Bhavani Metals,Company,Raw Material,India,INR,Registered Regular,33BHMFB0000H1ZT,Net 30
+Vindhya Motors and Drives Private Limited,Company,Raw Material,India,INR,Registered Regular,29VMDCV0000J1ZD,Net 30
+Nordhafen Antriebe GmbH,Company,Raw Material,Germany,EUR,Overseas,,Net 45
+Arul Bearings and Hardware,Company,Raw Material,India,INR,Registered Regular,33ABHFA0000K1Z5,Net 30
+Adv. R. Meenakshi,Individual,Services,India,INR,Unregistered,,Net 15
+CloudDraft Software Inc,Company,Services,United States,USD,Overseas,,Net 30
+Selvam Roadways,Company,Services,India,INR,Registered Regular,33SLRFS0000L1Z8,
+Blue Harbour Clearing Agencies,Company,Services,India,INR,Registered Regular,33BHCFB0000M1ZS,Net 15

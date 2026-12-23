@@ -1,0 +1,9 @@
+customer_name,customer_type,customer_group,territory,default_currency,gst_category,gstin,payment_terms,credit_limits.company,credit_limits.credit_limit,credit_limits.bypass_credit_limit_check
+Cauvery Agro Foods Private Limited,Company,Commercial,India,INR,Registered Regular,33CAFCC0000A1ZW,Net 30,Parasan Machineries Private Limited,300000,0
+Sahya Nutrients LLP,Company,Commercial,India,INR,Registered Regular,29SNLFS0000B1ZK,Net 30,Parasan Machineries Private Limited,500000,0
+Sri Vari Industries,Company,Commercial,India,INR,Registered Regular,33SVIFS0000C1ZG,Net 30,Parasan Machineries Private Limited,100000,0
+Al Noor Food Equipment Trading LLC,Company,Commercial,All Territories,USD,Overseas,,Net 45,,,
+Malabar Spice Works,Company,Commercial,India,INR,Registered Regular,32MSWFM0000D1ZK,Net 30,Parasan Machineries Private Limited,200000,0
+Deccan Bakes and Snacks Private Limited,Company,Commercial,India,INR,Registered Regular,36DBSCD0000E1Z1,Net 30,Parasan Machineries Private Limited,200000,0
+Thenmozhi Home Foods,Company,Commercial,India,INR,Unregistered,,Net 15,Parasan Machineries Private Limited,25000,0
+Counter Sales,Individual,Individual,India,INR,Unregistered,,,,,

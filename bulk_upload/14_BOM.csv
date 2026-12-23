@@ -1,0 +1,14 @@
+item,company,quantity,currency,is_active,is_default,with_operations,transfer_material_against,rm_cost_as_per,items.item_code,items.qty,items.uom,operations.operation,operations.workstation,operations.time_in_mins,operations.hour_rate
+FG-MIX-100,Parasan Machineries Private Limited,1,INR,1,1,1,Work Order,Valuation Rate,RM-SHT-304,45.0,Kg,Machine Assembly and Finishing,Shop Floor Assembly,360,450.0
+,,,,,,,,,RM-MTR-2HP,1.0,Nos,,,,
+,,,,,,,,,RM-GBX-030,1.0,Nos,,,,
+,,,,,,,,,RM-BRG-6205,4.0,Nos,,,,
+,,,,,,,,,RM-PNT-EPX,2.0,Litre,,,,
+,,,,,,,,,RM-FST-KIT,2.0,Nos,,,,
+FG-CNV-030,Parasan Machineries Private Limited,1,INR,1,1,1,Work Order,Valuation Rate,RM-SHT-304,20.0,Kg,Machine Assembly and Finishing,Shop Floor Assembly,240,450.0
+,,,,,,,,,RM-MTR-2HP,1.0,Nos,,,,
+,,,,,,,,,RM-GBX-030,1.0,Nos,,,,
+,,,,,,,,,RM-BRG-6205,6.0,Nos,,,,
+,,,,,,,,,RM-BLT-500,6.5,Meter,,,,
+,,,,,,,,,RM-PNT-EPX,1.0,Litre,,,,
+,,,,,,,,,RM-FST-KIT,1.0,Nos,,,,

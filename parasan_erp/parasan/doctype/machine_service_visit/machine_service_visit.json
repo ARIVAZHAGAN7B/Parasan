@@ -1,0 +1,329 @@
+{
+ "actions": [],
+ "autoname": "MSV-.YYYY.-.#####",
+ "creation": "2026-12-22 15:42:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_machine_details",
+  "serial_no",
+  "is_legacy_serial",
+  "legacy_serial_no",
+  "customer",
+  "item_code",
+  "item_name",
+  "column_break_1",
+  "sale_date",
+  "visit_date",
+  "visited_by",
+  "visit_type",
+  "warranty_status",
+  "section_site_address",
+  "pincode",
+  "district",
+  "column_break_addr",
+  "state",
+  "pincode_lookup_status",
+  "section_visit_notes",
+  "complaint",
+  "work_done",
+  "customer_remark",
+  "photos",
+  "section_parts",
+  "parts_used",
+  "section_tracking",
+  "stock_entry",
+  "column_break_track",
+  "sales_invoice",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_machine_details",
+   "fieldtype": "Section Break",
+   "label": "Machine & Visit Details"
+  },
+  {
+   "depends_on": "eval:!doc.is_legacy_serial",
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Serial No",
+   "mandatory_depends_on": "eval:!doc.is_legacy_serial",
+   "options": "Serial No"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_legacy_serial",
+   "fieldtype": "Check",
+   "label": "Legacy Serial (Pre-ERPNext)"
+  },
+  {
+   "depends_on": "eval:doc.is_legacy_serial",
+   "fieldname": "legacy_serial_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Legacy Serial No",
+   "mandatory_depends_on": "eval:doc.is_legacy_serial"
+  },
+  {
+   "fetch_from": "serial_no.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "serial_no.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Data",
+   "label": "Item Code",
+   "read_only_depends_on": "eval:!doc.is_legacy_serial"
+  },
+  {
+   "fetch_from": "serial_no.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only_depends_on": "eval:!doc.is_legacy_serial"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sale_date",
+   "fieldtype": "Date",
+   "label": "Sale Date",
+   "mandatory_depends_on": "eval:doc.is_legacy_serial"
+  },
+  {
+   "default": "Today",
+   "fieldname": "visit_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Visit Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "visited_by",
+   "fieldtype": "Link",
+   "label": "Visited By",
+   "options": "Employee"
+  },
+  {
+   "default": "Service",
+   "fieldname": "visit_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Visit Type",
+   "options": "Installation\nService\nBreakdown",
+   "reqd": 1
+  },
+  {
+   "fieldname": "warranty_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Warranty Status",
+   "options": "\nIn Warranty\nOut of Warranty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_site_address",
+   "fieldtype": "Section Break",
+   "label": "Site Address"
+  },
+  {
+   "fieldname": "pincode",
+   "fieldtype": "Data",
+   "label": "Pincode"
+  },
+  {
+   "fieldname": "district",
+   "fieldtype": "Data",
+   "label": "District"
+  },
+  {
+   "fieldname": "column_break_addr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "pincode_lookup_status",
+   "fieldtype": "Small Text",
+   "label": "Pincode Lookup Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_visit_notes",
+   "fieldtype": "Section Break",
+   "label": "Service Notes & Photos"
+  },
+  {
+   "fieldname": "complaint",
+   "fieldtype": "Small Text",
+   "label": "Complaint"
+  },
+  {
+   "fieldname": "work_done",
+   "fieldtype": "Text",
+   "label": "Work Done"
+  },
+  {
+   "fieldname": "customer_remark",
+   "fieldtype": "Small Text",
+   "label": "Customer Remark"
+  },
+  {
+   "fieldname": "photos",
+   "fieldtype": "Table",
+   "label": "Photos",
+   "options": "Machine Service Visit Photo"
+  },
+  {
+   "fieldname": "section_parts",
+   "fieldtype": "Section Break",
+   "label": "Parts Used"
+  },
+  {
+   "fieldname": "parts_used",
+   "fieldtype": "Table",
+   "label": "Parts Used",
+   "options": "Machine Service Visit Part"
+  },
+  {
+   "fieldname": "section_tracking",
+   "fieldtype": "Section Break",
+   "label": "Linked Documents"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_track",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Machine Service Visit",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-22 15:42:00.000000",
+ "modified_by": "Administrator",
+ "module": "parasan",
+ "name": "Machine Service Visit",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

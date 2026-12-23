@@ -1,0 +1,5 @@
+invoice_number,party_type,party,temporary_opening_account,posting_date,due_date,supplier_invoice_date,item_name,currency,outstanding_amount,qty
+KST/1422,Supplier,Kovai Steel Traders,Temporary Opening - PMPL,2026-10-12,2026-11-11,2026-10-12,Opening Invoice Item,INR,118000,1
+VMD/26/0561,Supplier,Vindhya Motors and Drives Private Limited,Temporary Opening - PMPL,2026-10-25,2026-11-24,2026-10-25,Opening Invoice Item,INR,206500,1
+ABH/883,Supplier,Arul Bearings and Hardware,Temporary Opening - PMPL,2026-10-20,2026-11-19,2026-10-20,Opening Invoice Item,INR,36580,1
+NA-10381,Supplier,Nordhafen Antriebe GmbH,Temporary Opening - PMPL,2026-09-30,2026-11-14,2026-09-30,Opening Invoice Item,EUR,1500,1

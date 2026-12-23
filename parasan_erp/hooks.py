@@ -52,7 +52,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Quotation": "public/js/quotation.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -70,9 +70,9 @@ app_license = "mit"
 # home_page = "login"
 
 # website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
+role_home_page = {
+	"Director": "parasan-home",
+}
 
 # Generators
 # ----------
@@ -159,13 +159,29 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Employee": {
+		"autoname": "parasan_erp.doc_events.employee.autoname_by_employee_number",
+	},
+	"Purchase Order": {
+		"before_submit": "parasan_erp.doc_events.purchase_order.validate_director_approval_before_submit",
+	},
+	"Quotation": {
+		"before_print": "parasan_erp.doc_events.quotation.block_unapproved_print",
+	},
+	"Purchase Receipt": {
+		"onload": "parasan_erp.doc_events.stock_confidentiality.strip_financial_onload_data",
+	},
+	"Delivery Note": {
+		"onload": "parasan_erp.doc_events.stock_confidentiality.strip_financial_onload_data",
+	},
+	"Stock Entry": {
+		"onload": "parasan_erp.doc_events.stock_confidentiality.strip_financial_onload_data",
+	},
+	"Stock Reconciliation": {
+		"onload": "parasan_erp.doc_events.stock_confidentiality.strip_financial_onload_data",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
@@ -204,9 +220,10 @@ app_license = "mit"
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "parasan_erp.event.get_events"
-# }
+override_whitelisted_methods = {
+	"frappe.desk.query_report.run": "parasan_erp.utils.report_security.run_report",
+	"frappe.desk.query_report.export_query": "parasan_erp.utils.report_security.export_report",
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,

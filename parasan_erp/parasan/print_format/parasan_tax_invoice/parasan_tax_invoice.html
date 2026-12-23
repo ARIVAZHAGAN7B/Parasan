@@ -1,0 +1,265 @@
+{% set is_export = (doc.currency == 'USD' or doc.gst_category == 'Overseas') %}
+{% set company_gstin = doc.company_gstin or '33PMPCP0000K1ZM' %}
+<style>
+	@page {
+		size: A4 portrait;
+		margin: 10mm 12mm;
+	}
+	.pti-wrap {
+		font-family: "Inter", Arial, sans-serif;
+		font-size: 10.5px;
+		color: #1f2937;
+		line-height: 1.35;
+	}
+	.pti-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		border-bottom: 2px solid #111827;
+		padding-bottom: 8px;
+		margin-bottom: 8px;
+	}
+	.pti-company-name {
+		font-size: 16px;
+		font-weight: 700;
+		color: #111827;
+	}
+	.pti-doc-title {
+		text-align: right;
+	}
+	.pti-doc-title h2 {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 700;
+		text-transform: uppercase;
+		color: #111827;
+	}
+	.pti-grid {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 8px;
+	}
+	.pti-box {
+		flex: 1;
+		border: 1px solid #d1d5db;
+		padding: 6px 8px;
+		border-radius: 3px;
+	}
+	.pti-box-title {
+		font-weight: 700;
+		font-size: 10px;
+		text-transform: uppercase;
+		color: #4b5563;
+		margin-bottom: 3px;
+	}
+	.pti-table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-bottom: 8px;
+	}
+	.pti-table th {
+		background: #f3f4f6;
+		border: 1px solid #d1d5db;
+		padding: 5px 6px;
+		font-weight: 700;
+		font-size: 10px;
+		text-align: left;
+	}
+	.pti-table td {
+		border: 1px solid #d1d5db;
+		padding: 5px 6px;
+		vertical-align: top;
+	}
+	.pti-num {
+		text-align: right !important;
+		white-space: nowrap;
+	}
+	.pti-lut {
+		border: 1px dashed #374151;
+		background: #f9fafb;
+		padding: 6px 8px;
+		font-weight: 600;
+		margin-bottom: 8px;
+	}
+	.pti-footer {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		margin-top: 8px;
+	}
+	.pti-sign {
+		width: 38%;
+		border: 1px solid #d1d5db;
+		padding: 6px 8px;
+		text-align: right;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		min-height: 75px;
+	}
+</style>
+
+<div class="pti-wrap">
+	<div class="pti-header">
+		<div>
+			<div class="pti-company-name">{{ doc.company }}</div>
+			{% if doc.company_address_display %}
+				<div>{{ doc.company_address_display }}</div>
+			{% else %}
+				<div>Coimbatore, Tamil Nadu, India</div>
+			{% endif %}
+			<div><strong>GSTIN:</strong> {{ company_gstin }}</div>
+		</div>
+		<div class="pti-doc-title">
+			<h2>{{ "EXPORT INVOICE" if is_export else "TAX INVOICE" }}</h2>
+			<div><strong>Invoice No:</strong> {{ doc.name }}</div>
+			<div><strong>Date:</strong> {{ doc.get_formatted("posting_date") }}</div>
+			{% if doc.due_date %}
+				<div><strong>Due Date:</strong> {{ doc.get_formatted("due_date") }}</div>
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="pti-grid">
+		<div class="pti-box">
+			<div class="pti-box-title">Billed To</div>
+			<div><strong>{{ doc.customer_name or doc.customer }}</strong></div>
+			{% if doc.address_display %}
+				<div>{{ doc.address_display }}</div>
+			{% endif %}
+			{% if doc.billing_address_gstin %}
+				<div><strong>GSTIN:</strong> {{ doc.billing_address_gstin }}</div>
+			{% endif %}
+			{% if doc.place_of_supply %}
+				<div><strong>Place of Supply:</strong> {{ doc.place_of_supply }}</div>
+			{% endif %}
+		</div>
+		<div class="pti-box">
+			<div class="pti-box-title">Dispatch &amp; Order Details</div>
+			<div><strong>Currency:</strong> {{ doc.currency }}</div>
+			{% if doc.po_no %}
+				<div><strong>Buyer's PO No:</strong> {{ doc.po_no }}</div>
+			{% endif %}
+			{% if doc.shipping_address %}
+				<div><strong>Ship To:</strong> {{ doc.shipping_address }}</div>
+			{% endif %}
+			{% if is_export and doc.shipping_bill_number %}
+				<div><strong>Shipping Bill:</strong> {{ doc.shipping_bill_number }}</div>
+			{% endif %}
+			{% if is_export and doc.port_code %}
+				<div><strong>Port Code:</strong> {{ doc.port_code }}</div>
+			{% endif %}
+		</div>
+	</div>
+
+	{% if is_export %}
+	<div class="pti-lut">
+		Supply meant for export under LUT (LUT No: AD330426001234X) without payment of integrated tax.
+	</div>
+	{% endif %}
+
+	<table class="pti-table">
+		<thead>
+			<tr>
+				<th style="width: 5%;">#</th>
+				<th style="width: 42%;">Description &amp; Serial Numbers</th>
+				<th style="width: 12%;">HSN/SAC</th>
+				<th class="pti-num" style="width: 9%;">Qty</th>
+				<th class="pti-num" style="width: 15%;">Rate ({{ doc.currency }})</th>
+				<th class="pti-num" style="width: 17%;">Amount ({{ doc.currency }})</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for row in doc.items %}
+				{% set serials = [] %}
+				{% if row.serial_no %}
+					{% for s in row.serial_no.replace(",", "\n").splitlines() %}
+						{% if s.strip() %}{% set _ = serials.append(s.strip()) %}{% endif %}
+					{% endfor %}
+				{% elif row.serial_and_batch_bundle %}
+					{% set bundle_serials = frappe.get_all("Serial and Batch Entry", filters={"parent": row.serial_and_batch_bundle}, pluck="serial_no") %}
+					{% for s in bundle_serials %}
+						{% if s %}{% set _ = serials.append(s) %}{% endif %}
+					{% endfor %}
+				{% elif row.dn_detail %}
+					{% set dn_item = frappe.db.get_value("Delivery Note Item", row.dn_detail, ["serial_no", "serial_and_batch_bundle"], as_dict=True) %}
+					{% if dn_item and dn_item.serial_no %}
+						{% for s in dn_item.serial_no.replace(",", "\n").splitlines() %}
+							{% if s.strip() %}{% set _ = serials.append(s.strip()) %}{% endif %}
+						{% endfor %}
+					{% elif dn_item and dn_item.serial_and_batch_bundle %}
+						{% set dn_bundle_serials = frappe.get_all("Serial and Batch Entry", filters={"parent": dn_item.serial_and_batch_bundle}, pluck="serial_no") %}
+						{% for s in dn_bundle_serials %}
+							{% if s %}{% set _ = serials.append(s) %}{% endif %}
+						{% endfor %}
+					{% endif %}
+				{% endif %}
+				<tr>
+					<td>{{ loop.index }}</td>
+					<td>
+						<strong>{{ row.item_name }}</strong> ({{ row.item_code }})
+						{% if serials %}
+							<div style="font-size: 9.5px; color: #374151; margin-top: 2px;">
+								<strong>Serial No(s):</strong> {{ serials | join(", ") }}
+							</div>
+						{% endif %}
+					</td>
+					<td>{{ row.gst_hsn_code or "-" }}</td>
+					<td class="pti-num">{{ row.qty }} {{ row.uom or "" }}</td>
+					<td class="pti-num">{{ frappe.utils.fmt_money(row.rate, currency=doc.currency) }}</td>
+					<td class="pti-num">{{ frappe.utils.fmt_money(row.amount, currency=doc.currency) }}</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<div class="pti-grid">
+		<div class="pti-box">
+			<div class="pti-box-title">Amount in Words</div>
+			<div style="margin-bottom: 6px;"><strong>{{ doc.in_words or "-" }}</strong></div>
+			<div class="pti-box-title">Bank Details</div>
+			<div><strong>Bank:</strong> Kaveri Commercial Bank, Peelamedu</div>
+			<div><strong>A/c No:</strong> 000000004471 &nbsp;|&nbsp; <strong>IFSC:</strong> KVCB0000000</div>
+		</div>
+		<div class="pti-box" style="max-width: 44%;">
+			<table class="pti-table" style="margin-bottom: 0;">
+				<tr>
+					<td><strong>Subtotal ({{ doc.currency }})</strong></td>
+					<td class="pti-num">{{ frappe.utils.fmt_money(doc.net_total, currency=doc.currency) }}</td>
+				</tr>
+				{% if not is_export %}
+					{% for tax in doc.taxes %}
+						{% if tax.tax_amount %}
+						<tr>
+							<td>{{ tax.description }}</td>
+							<td class="pti-num">{{ frappe.utils.fmt_money(tax.tax_amount, currency=doc.currency) }}</td>
+						</tr>
+						{% endif %}
+					{% endfor %}
+				{% endif %}
+				{% if doc.rounding_adjustment %}
+				<tr>
+					<td>Rounding Adjustment</td>
+					<td class="pti-num">{{ frappe.utils.fmt_money(doc.rounding_adjustment, currency=doc.currency) }}</td>
+				</tr>
+				{% endif %}
+				<tr style="background: #f3f4f6;">
+					<td><strong>Grand Total ({{ doc.currency }})</strong></td>
+					<td class="pti-num"><strong>{{ frappe.utils.fmt_money(doc.grand_total, currency=doc.currency) }}</strong></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="pti-footer">
+		<div class="pti-box">
+			<div class="pti-box-title">Declaration</div>
+			<div>We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</div>
+		</div>
+		<div class="pti-sign">
+			<div><strong>For {{ doc.company }}</strong></div>
+			<div>Authorised Signatory</div>
+		</div>
+	</div>
+</div>

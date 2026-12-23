@@ -1,0 +1,41 @@
+.parasan-home-wrap {
+	padding: 12px 4px;
+}
+
+.parasan-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 12px;
+}
+
+.parasan-kpi-card {
+	background: var(--card-bg, #ffffff);
+	border: 1px solid var(--border-color, #e5e7eb);
+	border-radius: 8px;
+	padding: 14px 16px;
+}
+
+.parasan-kpi-label {
+	font-size: 12px;
+	color: var(--text-muted, #6b7280);
+	margin-bottom: 6px;
+}
+
+.parasan-kpi-value {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--text-color, #111827);
+}
+
+.parasan-charts-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+	gap: 16px;
+}
+
+.parasan-chart-card {
+	background: var(--card-bg, #ffffff);
+	border: 1px solid var(--border-color, #e5e7eb);
+	border-radius: 8px;
+	padding: 14px 16px;
+}

@@ -1,0 +1,4 @@
+template_name,terms.due_date_based_on,terms.credit_days,terms.invoice_portion,terms.description
+Net 15,Day(s) after invoice date,15,100,Payment due within 15 days of invoice date
+Net 30,Day(s) after invoice date,30,100,Payment due within 30 days of invoice date
+Net 45,Day(s) after invoice date,45,100,Payment due within 45 days of invoice date

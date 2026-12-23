@@ -1,0 +1,5 @@
+﻿employee_number,first_name,last_name,gender,date_of_birth,date_of_joining,designation,company,status
+PM-E01,Karthik,Raman,Male,1992-05-14,2021-06-01,Sales Engineer,Parasan Machineries Private Limited,Active
+PM-E02,Divya,Shankar,Female,1990-08-22,2019-04-01,Accountant,Parasan Machineries Private Limited,Active
+PM-E03,Murugan,P,Male,1984-02-09,2016-07-11,Production Supervisor,Parasan Machineries Private Limited,Active
+PM-E04,Fathima,Begum,Female,1995-11-30,2022-01-17,Store Keeper,Parasan Machineries Private Limited,Active

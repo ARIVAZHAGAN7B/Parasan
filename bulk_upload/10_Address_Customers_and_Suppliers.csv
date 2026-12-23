@@ -1,0 +1,19 @@
+address_title,address_type,address_line1,city,state,gst_state,pincode,country,gst_category,gstin,is_primary_address,is_shipping_address,links.link_doctype,links.link_name
+Cauvery Agro Foods Private Limited,Billing,14 Perundurai Road,Erode,Tamil Nadu,Tamil Nadu,638001,India,Registered Regular,33CAFCC0000A1ZW,1,1,Customer,Cauvery Agro Foods Private Limited
+Sahya Nutrients LLP,Billing,"Plot 22, Hebbal Industrial Area",Mysuru,Karnataka,Karnataka,570016,India,Registered Regular,29SNLFS0000B1ZK,1,1,Customer,Sahya Nutrients LLP
+Sri Vari Industries,Billing,88 Junction Main Road,Salem,Tamil Nadu,Tamil Nadu,636004,India,Registered Regular,33SVIFS0000C1ZG,1,1,Customer,Sri Vari Industries
+Al Noor Food Equipment Trading LLC,Billing,"Warehouse 9, Industrial Area 4",Sharjah,,,,United Arab Emirates,Overseas,,1,1,Customer,Al Noor Food Equipment Trading LLC
+Malabar Spice Works,Billing,6 Beach Road,Kozhikode,Kerala,Kerala,673001,India,Registered Regular,32MSWFM0000D1ZK,1,1,Customer,Malabar Spice Works
+Deccan Bakes and Snacks Private Limited,Billing,"Unit 5, Sanathnagar",Hyderabad,Telangana,Telangana,500018,India,Registered Regular,36DBSCD0000E1Z1,1,1,Customer,Deccan Bakes and Snacks Private Limited
+Thenmozhi Home Foods,Billing,31 East Masi Street,Madurai,Tamil Nadu,Tamil Nadu,625001,India,Unregistered,,1,1,Customer,Thenmozhi Home Foods
+Counter Sales,Billing,Factory counter,Coimbatore,Tamil Nadu,Tamil Nadu,641021,India,Unregistered,,1,1,Customer,Counter Sales
+Kovai Steel Traders,Billing,210 Avinashi Road,Coimbatore,Tamil Nadu,Tamil Nadu,641018,India,Registered Regular,33KSTFK0000F1ZL,1,1,Supplier,Kovai Steel Traders
+Nilgiri Steel Corporation,Billing,45 Dr Nanjappa Road,Coimbatore,Tamil Nadu,Tamil Nadu,641009,India,Registered Regular,33NSCFN0000G1ZU,1,1,Supplier,Nilgiri Steel Corporation
+Bhavani Metals,Billing,7 Brough Road,Erode,Tamil Nadu,Tamil Nadu,638001,India,Registered Regular,33BHMFB0000H1ZT,1,1,Supplier,Bhavani Metals
+Vindhya Motors and Drives Private Limited,Billing,"Shed 14, Peenya 2nd Stage",Bengaluru,Karnataka,Karnataka,560058,India,Registered Regular,29VMDCV0000J1ZD,1,1,Supplier,Vindhya Motors and Drives Private Limited
+Nordhafen Antriebe GmbH,Billing,Hafenweg 12,Bremen,,,28195,Germany,Overseas,,1,1,Supplier,Nordhafen Antriebe GmbH
+Arul Bearings and Hardware,Billing,19 Cross Cut Road,Coimbatore,Tamil Nadu,Tamil Nadu,641012,India,Registered Regular,33ABHFA0000K1Z5,1,1,Supplier,Arul Bearings and Hardware
+Adv. R. Meenakshi,Billing,"Chamber 6, Court Road",Coimbatore,Tamil Nadu,Tamil Nadu,641018,India,Unregistered,,1,1,Supplier,Adv. R. Meenakshi
+CloudDraft Software Inc,Billing,500 Mesa Street,Austin,,,78701,United States,Overseas,,1,1,Supplier,CloudDraft Software Inc
+Selvam Roadways,Billing,"Lorry Stand, SIDCO",Coimbatore,Tamil Nadu,Tamil Nadu,641021,India,Registered Regular,33SLRFS0000L1Z8,1,1,Supplier,Selvam Roadways
+Blue Harbour Clearing Agencies,Billing,3 Rajaji Salai,Chennai,Tamil Nadu,Tamil Nadu,600001,India,Registered Regular,33BHCFB0000M1ZS,1,1,Supplier,Blue Harbour Clearing Agencies

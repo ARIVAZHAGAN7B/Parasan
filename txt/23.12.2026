@@ -1,0 +1,15 @@
+Today task done
+
+[ Stage 3 ]
+1. Currency excahge before opening invoide
+2. Material Reconcilation [ Stock Entry ] [SIH, Temp-open ]
+3. invoice open for sales  [ Sales ] [ Debtors, Temp-open]
+4. Advanced payment of sahya [ Payment Entry ] [ Debtors, Bank A/c]
+5. invoice open for purchase [ Purchase Invoice ] [ Creditors, Temporary Opening ] 
+6. JV [ Opening Entry]
+
+
+[ Stage 4 ]
+
+1. Low stock notification moved from Email to Notification Service [ Notification ]
+
