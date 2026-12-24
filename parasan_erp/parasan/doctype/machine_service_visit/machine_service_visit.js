@@ -5,9 +5,7 @@ frappe.ui.form.on("Machine Service Visit", {
 	setup(frm) {
 		frm.set_query("serial_no", () => {
 			return {
-				filters: {
-					item_code: ["in", ["FG-MIX-100", "FG-CNV-030"]]
-				}
+				query: "parasan_erp.parasan.doctype.machine_service_visit.machine_service_visit.get_sold_machine_serial_nos"
 			};
 		});
 	},

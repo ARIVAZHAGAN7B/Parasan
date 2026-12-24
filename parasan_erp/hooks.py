@@ -69,10 +69,8 @@ doctype_js = {"Quotation": "public/js/quotation.js"}
 # application home page (will override Website Settings)
 # home_page = "login"
 
-# website user home page (by Role)
-role_home_page = {
-	"Director": "parasan-home",
-}
+# website user home page (by user email)
+get_website_user_home_page = "parasan_erp.utils.home_page.get_website_user_home_page"
 
 # Generators
 # ----------
@@ -164,7 +162,14 @@ doc_events = {
 		"autoname": "parasan_erp.doc_events.employee.autoname_by_employee_number",
 	},
 	"Purchase Order": {
+		"onload": "parasan_erp.doc_events.stock_confidentiality.strip_financial_onload_data",
 		"before_submit": "parasan_erp.doc_events.purchase_order.validate_director_approval_before_submit",
+	},
+	"Supplier Quotation": {
+		"onload": "parasan_erp.doc_events.stock_confidentiality.strip_financial_onload_data",
+	},
+	"Sales Order": {
+		"onload": "parasan_erp.doc_events.stock_confidentiality.strip_financial_onload_data",
 	},
 	"Quotation": {
 		"before_print": "parasan_erp.doc_events.quotation.block_unapproved_print",

@@ -13,3 +13,11 @@ Today task done
 
 1. Low stock notification moved from Email to Notification Service [ Notification ]
 
+
+
+
+[ check  ]
+
+1. all the serial no is showing in MSV, only out serial no or delivered s.no
+2. SO [#6][SAL-ORD-2026-00002] is not linked with SI[#14][26-27/F0220] #reason - code level len issue
+

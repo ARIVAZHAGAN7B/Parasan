@@ -7,6 +7,11 @@ from frappe.utils import flt
 
 
 def has_high_discount(doc):
+	if flt(doc.get("additional_discount_percentage")) > 5:
+		return True
+	total = flt(doc.get("total")) or flt(doc.get("net_total"))
+	if total > 0 and flt(doc.get("discount_amount")) > total * 0.05:
+		return True
 	for row in doc.get("items") or []:
 		if flt(row.discount_percentage) > 5:
 			return True

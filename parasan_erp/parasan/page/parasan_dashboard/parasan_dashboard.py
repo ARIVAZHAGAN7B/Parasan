@@ -1,6 +1,8 @@
 # Copyright (c) 2026, parasan and contributors
 # For license information, please see license.txt
 
+import re
+
 import requests
 import frappe
 from frappe.utils import add_days, add_months, flt, get_first_day, get_last_day, getdate, today
@@ -8,12 +10,45 @@ from frappe.utils import add_days, add_months, flt, get_first_day, get_last_day,
 COMPANY = "Parasan Machineries Private Limited"
 
 
+def _resolve_month_start(month=None):
+	if month and isinstance(month, str) and re.fullmatch(r"\d{4}-\d{2}", month.strip()):
+		try:
+			return get_first_day(getdate(f"{month.strip()}-01"))
+		except Exception:
+			pass
+
+	cur_start = get_first_day(getdate(today()))
+	cur_end = get_last_day(cur_start)
+	has_current_sales = frappe.db.exists(
+		"Sales Invoice",
+		{
+			"company": COMPANY,
+			"docstatus": 1,
+			"posting_date": ["between", [cur_start, cur_end]],
+		},
+	)
+	if has_current_sales:
+		return cur_start
+
+	latest_posting_date = frappe.db.sql(
+		"""
+		SELECT MAX(posting_date)
+		FROM `tabSales Invoice`
+		WHERE docstatus = 1 AND company = %s
+		""",
+		(COMPANY,),
+	)[0][0]
+	if latest_posting_date:
+		return get_first_day(getdate(latest_posting_date))
+	return cur_start
+
+
 @frappe.whitelist()
-def get_dashboard_data():
+def get_dashboard_data(month=None):
 	frappe.only_for(["Director", "System Manager"])
 	cur = getdate(today())
-	month_start = get_first_day(cur)
-	month_end = get_last_day(cur)
+	month_start = _resolve_month_start(month)
+	month_end = get_last_day(month_start)
 
 	# 1. Sales This Month (submitted Sales Invoices, base_net_total INR)
 	sales_this_month = flt(
@@ -119,6 +154,24 @@ def get_dashboard_data():
 		{"visit_date": ["between", [month_start, month_end]]},
 	)
 
+	# 9. Pending Director Approvals (PO > 1L & Quotation > 5% discount)
+	pending_po_approvals = frappe.db.count(
+		"Purchase Order",
+		{
+			"company": COMPANY,
+			"docstatus": 0,
+			"workflow_state": "Pending Director Approval",
+		},
+	)
+	pending_quote_approvals = frappe.db.count(
+		"Quotation",
+		{
+			"company": COMPANY,
+			"docstatus": 0,
+			"workflow_state": "Pending Director Approval",
+		},
+	)
+
 	# Monthly Sales Chart (last 6 months)
 	monthly_labels = []
 	monthly_values = []
@@ -144,6 +197,8 @@ def get_dashboard_data():
 	fx_data = _fetch_frankfurter_rates(cur)
 
 	return {
+		"selected_month": month_start.strftime("%Y-%m"),
+		"selected_month_label": month_start.strftime("%b %Y"),
 		"kpis": {
 			"sales_this_month": sales_this_month,
 			"receivables": receivables,
@@ -153,6 +208,8 @@ def get_dashboard_data():
 			"below_min_stock": int(below_min_stock or 0),
 			"orders_pending_dispatch": int(orders_pending_dispatch or 0),
 			"service_visits_this_month": int(service_visits_this_month or 0),
+			"pending_po_approvals": int(pending_po_approvals or 0),
+			"pending_quote_approvals": int(pending_quote_approvals or 0),
 		},
 		"monthly_sales": {
 			"labels": monthly_labels,

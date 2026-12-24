@@ -2,6 +2,13 @@
 // For license information, please see license.txt
 
 function has_high_discount(doc) {
+	if (flt(doc.additional_discount_percentage) > 5) {
+		return true;
+	}
+	const total = flt(doc.total) || flt(doc.net_total);
+	if (total > 0 && flt(doc.discount_amount) > total * 0.05) {
+		return true;
+	}
 	return (doc.items || []).some((row) => {
 		const disc = flt(row.discount_percentage);
 		const plr = flt(row.price_list_rate);

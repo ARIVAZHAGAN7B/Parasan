@@ -97,7 +97,7 @@ class MachineServiceVisit(Document):
 		sn = frappe.db.get_value(
 			"Serial No",
 			self.serial_no,
-			["item_code", "item_name", "customer"],
+			["item_code", "item_name", "customer", "status"],
 			as_dict=True,
 		)
 		if not sn:
@@ -119,8 +119,13 @@ class MachineServiceVisit(Document):
 			self.customer = sn.customer
 
 		sale_date = get_serial_sale_date(self.serial_no)
-		if sale_date:
-			self.sale_date = sale_date
+		if not sale_date or sn.status != "Delivered":
+			frappe.throw(
+				_(
+					"Serial No {0} has not been sold via a Delivery Note or Sales Invoice."
+				).format(self.serial_no)
+			)
+		self.sale_date = sale_date
 
 	def validate_dates(self):
 		if self.sale_date and self.visit_date and getdate(self.sale_date) > getdate(self.visit_date):
@@ -258,6 +263,46 @@ class MachineServiceVisit(Document):
 
 
 @frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def get_sold_machine_serial_nos(doctype, txt, searchfield, start, page_len, filters):
+	"""Return only machine Serial Nos that were sold via Delivery Note or Sales Invoice."""
+	search_txt = f"%{txt or ''}%"
+	return frappe.db.sql(
+		"""
+		SELECT DISTINCT
+			sn.name,
+			sn.item_code,
+			sn.item_name,
+			sn.customer
+		FROM `tabSerial No` sn
+		INNER JOIN `tabSerial and Batch Entry` sbe
+			ON sbe.serial_no = sn.name
+		INNER JOIN `tabStock Ledger Entry` sle
+			ON sle.serial_and_batch_bundle = sbe.parent
+		WHERE sn.item_code IN %(machine_items)s
+			AND sn.status = 'Delivered'
+			AND sle.is_cancelled = 0
+			AND sle.actual_qty < 0
+			AND sle.voucher_type IN ('Sales Invoice', 'Delivery Note')
+			AND (
+				sn.name LIKE %(txt)s
+				OR sn.item_code LIKE %(txt)s
+				OR IFNULL(sn.item_name, '') LIKE %(txt)s
+				OR IFNULL(sn.customer, '') LIKE %(txt)s
+			)
+		ORDER BY sn.name ASC
+		LIMIT %(page_len)s OFFSET %(start)s
+		""",
+		{
+			"machine_items": MACHINE_ITEMS,
+			"txt": search_txt,
+			"page_len": int(page_len or 20),
+			"start": int(start or 0),
+		},
+	)
+
+
+@frappe.whitelist()
 def get_serial_sale_date(serial_no: str):
 	serial_no = (serial_no or "").strip()
 	if not serial_no:
@@ -311,7 +356,11 @@ def lookup_pincode(pincode: str):
 
 	url = f"https://api.postalpincode.in/pincode/{pincode}"
 	try:
-		resp = requests.get(url, timeout=PINCODE_API_TIMEOUT)
+		resp = requests.get(
+			url,
+			headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
+			timeout=PINCODE_API_TIMEOUT,
+		)
 		resp.raise_for_status()
 		data = resp.json()
 		if isinstance(data, list) and data and data[0].get("Status") == "Success":

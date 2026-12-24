@@ -68,8 +68,8 @@ def get_columns():
 		{
 			"fieldname": "days_left",
 			"label": _("Days Left"),
-			"fieldtype": "Int",
-			"width": 100,
+			"fieldtype": "Data",
+			"width": 130,
 		},
 		{
 			"fieldname": "irn",
@@ -86,23 +86,41 @@ def _get_rcm_tax_amounts(pi_name):
 		filters={"parent": pi_name},
 		fields=["account_head", "add_deduct_tax", "base_tax_amount"],
 	)
-	cgst = sgst = igst = 0.0
+	add_totals = {"CGST": 0.0, "SGST": 0.0, "IGST": 0.0}
+	deduct_totals = {"CGST": 0.0, "SGST": 0.0, "IGST": 0.0}
 	for t in taxes:
 		head = (t.account_head or "").upper()
 		amt = abs(flt(t.base_tax_amount))
-		if "CGST" in head:
-			cgst = max(cgst, amt)
-		elif "SGST" in head:
-			sgst = max(sgst, amt)
-		elif "IGST" in head:
-			igst = max(igst, amt)
-	return cgst, sgst, igst
+		bucket = deduct_totals if t.add_deduct_tax == "Deduct" else add_totals
+		for tax_type in ("CGST", "SGST", "IGST"):
+			if tax_type in head:
+				bucket[tax_type] += amt
+				break
+
+	return (
+		add_totals["CGST"] or deduct_totals["CGST"],
+		add_totals["SGST"] or deduct_totals["SGST"],
+		add_totals["IGST"] or deduct_totals["IGST"],
+	)
+
+
+def _format_days_left(posting_date, cur_date, is_self_bill, supplier_gstin):
+	if is_self_bill:
+		return _("Raised")
+	if supplier_gstin:
+		return "-"
+	remaining = 30 - date_diff(cur_date, getdate(posting_date))
+	if remaining > 0:
+		return str(remaining)
+	if remaining < 0:
+		return _("0 (Overdue {0}d)").format(abs(remaining))
+	return "0"
 
 
 def get_data(filters):
 	conditions = [
 		"pi.docstatus = 1",
-		"(IFNULL(pi.is_reverse_charge, 0) = 1 OR IFNULL(pi.tax_category, '') LIKE '%%Reverse Charge%%' OR IFNULL(pi.tax_category, '') LIKE '%%RCM%%')",
+		"(IFNULL(pi.is_reverse_charge, 0) = 1 OR IFNULL(pi.tax_category, '') LIKE '%%Reverse Charge%%' OR IFNULL(pi.tax_category, '') LIKE '%%RCM%%' OR pi.name LIKE 'RCMD%%' OR pi.name LIKE 'RCMI%%')",
 	]
 	params = {}
 	if filters.get("from_date"):
@@ -136,8 +154,8 @@ def get_data(filters):
 	data = []
 	for inv in invoices:
 		cgst, sgst, igst = _get_rcm_tax_amounts(inv.name)
-		days_left = 30 - date_diff(cur_date, getdate(inv.posting_date))
 		is_self_bill = inv.name.startswith(("RCMD", "RCMI"))
+		days_left = _format_days_left(inv.posting_date, cur_date, is_self_bill, inv.supplier_gstin)
 		data.append(
 			{
 				"party": inv.supplier,
